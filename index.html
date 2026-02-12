@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>terminal</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      background-color: #0b0b0b;
+      color: #00ff9c;
+      font-family: monospace;
+      padding: 20px;
+      font-size: 15px;
+    }
+    .cursor {
+      animation: blink 1s infinite;
+    }
+    @keyframes blink {
+      0% { opacity: 1; }
+      50% { opacity: 0; }
+      100% { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+<div id="terminal"></div>
+<span class="cursor">▍</span>
+
+<script>
+const lines = [
+  "> initializing connection...",
+  "> syncing timelines...",
+  "> access granted.",
+  "",
+  "> hey.",
+  "> i made this on my terminal.",
+  "> because texting felt too normal.",
+  "",
+  "> if you're reading this:",
+  "> you matter to me.",
+  "> more than i know how to say casually.",
+  "",
+  "> status check:",
+  "> missing you: true",
+  "> thinking about you: always",
+  "",
+  "> end of file."
+];
+
+let i = 0;
+const terminal = document.getElementById("terminal");
+
+function typeLine() {
+  if (i < lines.length) {
+    terminal.innerHTML += lines[i] + "<br>";
+    i++;
+    setTimeout(typeLine, 500);
+  }
+}
+
+typeLine();
+</script>
+
+</body>
+</html>
+
